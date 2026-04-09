@@ -1,10 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <title>AI Chess Coach</title>
 </head>
 <body>
+
+<h1>AI Chess Coach</h1>
+
+<form method="POST">
+    <textarea name="pgn" rows="10" cols="60"></textarea><br>
+    <button type="submit">Analyze Game</button>
+</form>
+
+<hr>
+
+{% for r in results %}
+    <h3>{{ r.type }}</h3>
+    <p>Move: {{ r.move }} | Best: {{ r.best }} | Eval diff: {{ r.diff }}</p>
+    <p>{{ r.explanation }}</p>
+    <hr>
+{% endfor %}
 
 </body>
 </html>
